@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165232-9D95-YuDuanXuSchurChannelDiamondEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S_d$ be the set of Schur quantum channels on $M_d(\\mathbb{C})$ and let $U_d$ be the set of unitary conjugation channels $X\\mapsto UXU^\\dagger$. Set $\\Lambda_d=S_d\\cap\\operatorname{Conv}(U_d)$. For a set $\\mathcal A$ of channels, write\n$$D(\\Phi,\\mathcal A)=\\inf_{\\Psi\\in\\mathcal A}\\|\\Phi-\\Psi\\|_\\diamond.$$\n\nDoes\n$$D(\\Phi,\\operatorname{Conv}(U_d))=D(\\Phi,\\Lambda_d)$$\nhold for every finite dimension $d$ and every $\\Phi\\in S_d$?",
+          "title": "Diamond-distance equality for Schur channels (Yu–Duan–Xu, Eq. (8))",
+          "value": "The equality says whether restricting mixed-unitary approximants to Schur channels preserves the best achievable diamond distance."
+        },
+        "zh": {
+          "statement": "设 $S_d$ 为 $M_d(\\mathbb{C})$ 上的 Schur 量子信道集合，$U_d$ 为酉共轭信道 $X\\mapsto UXU^\\dagger$ 的集合。令 $\\Lambda_d=S_d\\cap\\operatorname{Conv}(U_d)$。对于信道集合 $\\mathcal A$，记\n$$D(\\Phi,\\mathcal A)=\\inf_{\\Psi\\in\\mathcal A}\\|\\Phi-\\Psi\\|_\\diamond.$$\n\n问题是下列等式是否对每个有限维数 $d$ 和每个 $\\Phi\\in S_d$ 成立。\n$$D(\\Phi,\\operatorname{Conv}(U_d))=D(\\Phi,\\Lambda_d)$$",
+          "title": "Schur 信道的钻石距离等式（Yu–Duan–Xu，式 (8)）",
+          "value": "该等式判定将混合酉逼近限制为 Schur 信道后，能否保持同一钻石距离下确界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nengkun Yu",
+          "Runyao Duan",
+          "Quanhua Xu"
+        ],
+        "locator": "§V, p. 8, Theorem 3 and Eq. (8), and p. 9, the paragraph immediately after its proof beginning “It seems quite likely”. The question concerns the second inequality.",
+        "path": "README.md",
+        "prior_credit": "Yu, Duan and Xu proved the two bounds of Eq. (8) and left the equality in the second inequality open in arXiv:1201.1172v1. TrureTuring proved that equality for every Schur channel in the cited fixed Lean declaration.",
+        "revision": "fbc977d8d54b936db88bd8778aa9914ff676f491",
+        "sha256": "7cbde380d1082f1bf65a27023c8993ecf463e4d27c4579a5bf15a07ca429fd36"
+      },
+      "state": "preparing",
+      "target_digest": "ddffecb9d9f2f9b54e896ffdd103561055e523667a2f14ea594d0944c6eb07b1"
+    }
+  }
 }
