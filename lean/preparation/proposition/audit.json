@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source says finite dimension while the Lean target uses Nat dimensions, including d=0. The frozen notes explicitly document the zero-dimensional extension through the zero term in diamondDistance.",
+      "clause": "statement-and-equality",
+      "conclusion": "The displayed source equality has D(Phi, Conv(U_d)) equal to D(Phi, Lambda_d). Lean concludes distToSet Phi MixedUnitary d equals distToSet Phi SchurMixedUnitary d in the same direction.",
+      "definitions": "The frozen statement names S_d, U_d, Lambda_d, Conv(U_d), and D as an infimum of the diamond norm. The Lean target supplies corresponding Channel, MixedUnitary, SchurMixedUnitary, and distToSet definitions.",
+      "dependencies": "The cited upstream result has the identical claim quantifier and set definitions. Solution.lean transports the local Channel and distance definitions to that declaration before applying it.",
+      "hypotheses": "The source requires Phi to be a Schur quantum channel. Lean requires a completely positive trace-preserving Channel and the explicit IsSchur predicate, matching that hypothesis.",
+      "nonvacuity": "The identity channel is a one-term unitary mixture and is Schur, so both competitor sets are inhabited in the Lean encoding. The equality is therefore not vacuous from empty sets.",
+      "quantifiers": "The paper asks for the equality for every finite dimension d and each Phi in S_d. The Lean proposition universally introduces d and Phi and assumes IsSchur Phi before the same equality.",
+      "scope_and_credit": "The paper authors Yu, Duan, and Xu receive question credit. The fixed TrureTuring declaration is recorded as later prior-solution evidence and does not replace the paper’s open-question classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean subtype preserves the source’s finite matrix domain for every Nat d. The frozen comments state how d=0 is handled in the auxiliary density-state supremum.",
+      "clause": "definitions-and-schur-hypothesis",
+      "conclusion": "The Schur hypothesis is used to state the target equality for Phi, while the competitor restriction is encoded by SchurMixedUnitary as IsSchur intersected with MixedUnitary.",
+      "definitions": "The source describes complex-linear completely positive trace-preserving maps and entrywise multiplication C∘X. Lean’s Channel subtype is CPTP and IsSchur uses matrix Hadamard product C ⊙ X.",
+      "dependencies": "Solution.lean identifies the local action with the upstream action by definitional equality and uses the pinned theorem at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "hypotheses": "The source fixes an orthonormal basis and requires a Schur channel. Lean fixes the Fin d matrix basis through Matrix (Fin d) and carries the CPTP condition in the channel subtype.",
+      "nonvacuity": "The entrywise Schur action includes the identity coefficient matrix, and the one-term identity unitary mixture witnesses inhabited competitor sets for each dimension represented by the target.",
+      "quantifiers": "The assumptions quantify over all matrices X for the Schur equation, and the Lean IsSchur definition uses the same universal X quantifier for every finite d.",
+      "scope_and_credit": "The definitions are explanatory conditions from Yu, Duan, and Xu’s paper. The formal declaration is a later TrureTuring result cited for the proof and is not attributed to the original authors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6baf1763c1c1b04ab9d59ef44a0c04eae11bfa9d3c1c3db35e3b1269f7f595b",
+  "repository": "lean4human/L4H-20261209-165232-9D95-YuDuanXuSchurChannelDiamondEquality",
+  "reviewer_operation": "site-review-iA59wGv_RVDOwasaYdmmXP1TC7eWNWPVFNl5epQjME8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two clauses jointly cover the complete requested statement and its assumptions. The first anchors the paper’s sets, distance definition, equality, and universal quantifiers to the frozen README and target proposition. The second anchors the CPTP and Schur definitions to the frozen assumptions and Lean IsSchur declaration. The source notes identify the exact arXiv paragraph and explain that only the second inequality is requested. No omitted independent clause changes the proposition under review.",
+  "source_digest": "7cbde380d1082f1bf65a27023c8993ecf463e4d27c4579a5bf15a07ca429fd36",
+  "target_id": "proposition"
+}

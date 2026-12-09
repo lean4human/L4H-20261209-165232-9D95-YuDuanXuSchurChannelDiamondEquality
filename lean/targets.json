@@ -24,6 +24,30 @@
           "value": "该等式判定将混合酉逼近限制为 Schur 信道后，能否保持同一钻石距离下确界。"
         }
       },
+      "review": {
+        "boundary_cases": "The target quantifies d over all Nat, and its diamond distance includes zero for the degenerate empty reference space as documented in the frozen comments.",
+        "correspondence": {
+          "conclusion": "Both source and Lean conclude equality between the distance to all mixed-unitary channels and the distance to Schur mixed-unitary channels.",
+          "correspondence": "The target preserves the source direction and restricts the equality to the second inequality exactly as the paper’s post-Theorem-3 question asks.",
+          "definitions": "The Lean target defines CPTP channels, Schur action by entrywise multiplication, finite unitary mixtures, Schur mixed-unitary channels, and distance to a set.",
+          "hypotheses": "The source assumes a Schur quantum channel and finite dimension. The Lean hypothesis is IsSchur on a CPTP Channel and the dimension is universally quantified over Nat.",
+          "reviewer": "site-review-iA59wGv_RVDOwasaYdmmXP1TC7eWNWPVFNl5epQjME8",
+          "scope": "The target includes the harmless d=0 extension recorded in the frozen source notes and otherwise covers every finite dimension and every Schur channel.",
+          "source_statement": "The frozen README reproduces the paper’s S_d, U_d, Lambda_d, distance infimum, and equality question, including the universal d and Phi quantifiers."
+        },
+        "dependencies": "The proof adapter maps the local CPTP subtype and action to the fixed TrureTuring QuantumChannel definitions and cites the pinned result declaration.",
+        "domains": "Matrices are over complex numbers, channels are finite-dimensional CPTP endomorphisms, and competitor sets contain channels of the same Fin d dimension.",
+        "evidence": {
+          "audit_sha256": "887715ce397e326aa9c3227b7583620f74c3fbc0d05fb22e2b1c4cfe69d576de",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d6baf1763c1c1b04ab9d59ef44a0c04eae11bfa9d3c1c3db35e3b1269f7f595b"
+        },
+        "nonvacuity": "MixedUnitary and SchurMixedUnitary contain the identity channel via a one-term unitary mixture, so the distance-to-set expressions have available competitors.",
+        "preparer": "site-publication-fbc977d8d54b936db88bd8778aa9914ff676f491",
+        "reviewer": "site-review-iA59wGv_RVDOwasaYdmmXP1TC7eWNWPVFNl5epQjME8",
+        "source_sha256": "7cbde380d1082f1bf65a27023c8993ecf463e4d27c4579a5bf15a07ca429fd36",
+        "target_digest": "ddffecb9d9f2f9b54e896ffdd103561055e523667a2f14ea594d0944c6eb07b1"
+      },
       "source": {
         "authors": [
           "Nengkun Yu",
@@ -36,7 +60,7 @@
         "revision": "fbc977d8d54b936db88bd8778aa9914ff676f491",
         "sha256": "7cbde380d1082f1bf65a27023c8993ecf463e4d27c4579a5bf15a07ca429fd36"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ddffecb9d9f2f9b54e896ffdd103561055e523667a2f14ea594d0944c6eb07b1"
     }
   }
