@@ -41,7 +41,7 @@ noncomputable def YuDuanXuSchur.amplify {n d : ℕ} (Φ : YuDuanXuSchur.Channel 
 
 noncomputable def YuDuanXuSchur.traceNorm {m n R : Type*}
     [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=
-  open MatrixOrder in
+  open Classical MatrixOrder in
   RCLike.re (CFC.sqrt (Aᴴ * A)).trace
 
 /-- The diamond distance between channels, with no factor of one half.
