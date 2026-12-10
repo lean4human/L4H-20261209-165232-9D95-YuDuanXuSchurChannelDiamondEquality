@@ -33,11 +33,11 @@
         "locator": "§V, p. 8, Theorem 3 and Eq. (8), and p. 9, the paragraph immediately after its proof beginning “It seems quite likely”. The question concerns the second inequality.",
         "path": "README.md",
         "prior_credit": "Yu, Duan and Xu proved the two bounds of Eq. (8) and left the equality in the second inequality open in arXiv:1201.1172v1. TrureTuring proved that equality for every Schur channel in the cited fixed Lean declaration.",
-        "revision": "fbc977d8d54b936db88bd8778aa9914ff676f491",
-        "sha256": "7cbde380d1082f1bf65a27023c8993ecf463e4d27c4579a5bf15a07ca429fd36"
+        "revision": "80e434932cf3862d11624229c36e91cf34804670",
+        "sha256": "4a98ee121aa6a1683daf2c6a6cfef8e024b831b389036a6989c194616a50f935"
       },
       "state": "preparing",
-      "target_digest": "ddffecb9d9f2f9b54e896ffdd103561055e523667a2f14ea594d0944c6eb07b1"
+      "target_digest": "e4e0738f38df96634bf23806587d78efc3489e46c1fec376cf192e047a3f0b22"
     }
   }
 }
