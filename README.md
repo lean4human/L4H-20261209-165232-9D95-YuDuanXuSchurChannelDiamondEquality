@@ -11,7 +11,7 @@ hold for every finite dimension $d$ and every $\Phi\in S_d$?
 
 ## Source or original work
 
-Nengkun Yu, Runyao Duan and Quanhua Xu, Bounds on the distance between a unital quantum channel and the convex hull of unitary channels, with applications to the asymptotic quantum Birkhoff conjecture, arXiv:1201.1172v1 (2012). §V, p. 8, Theorem 3 and Eq. (8), and p. 9, the paragraph immediately after its proof beginning “It seems quite likely”. The question concerns the second inequality.
+Nengkun Yu, Runyao Duan and Quanhua Xu, Bounds on the distance between a unital quantum channel and the convex hull of unitary channels, with applications to the asymptotic quantum Birkhoff conjecture, arXiv:1201.1172v1 (2012). Section Five, page eight, Equation Eight of Theorem Three, and page nine, the paragraph immediately after the proof beginning “It seems quite likely”. The question asks whether the second inequality is an equality.
 
 ## Definitions and assumptions
 
@@ -21,11 +21,11 @@ A quantum channel is a complex-linear, completely positive, trace-preserving map
 
 Authors: Nengkun Yu, Runyao Duan, Quanhua Xu
 
-Location: §V, p. 8, Theorem 3 and Eq. (8), and p. 9, the paragraph immediately after its proof beginning “It seems quite likely”. The question concerns the second inequality.
+Location: Section Five, page eight, Equation Eight of Theorem Three, and page nine, the paragraph immediately after the proof beginning “It seems quite likely”. The question asks whether the second inequality is an equality.
 
-Yu, Duan and Xu proved the two bounds of Eq. (8) and left the equality in the second inequality open in arXiv:1201.1172v1. TrureTuring proved that equality for every Schur channel in the cited fixed Lean declaration.
+In the first arXiv version, Yu, Duan and Xu proved the two bounds in Equation Eight and asked whether the second inequality is an equality. Trureturing proved this equality for every finite-dimensional Schur channel in the cited Lean theorem.
 
-Previous manuscript commit: `fbc977d8d54b936db88bd8778aa9914ff676f491`
+Previous manuscript commit: `80e434932cf3862d11624229c36e91cf34804670`
 
 ## 中文题面
 
@@ -34,6 +34,10 @@ $$D(\Phi,\mathcal A)=\inf_{\Psi\in\mathcal A}\|\Phi-\Psi\|_\diamond.$$
 
 问题是下列等式是否对每个有限维数 $d$ 和每个 $\Phi\in S_d$ 成立。
 $$D(\Phi,\operatorname{Conv}(U_d))=D(\Phi,\Lambda_d)$$
+
+## 中文来源说明
+
+Nengkun Yu、Runyao Duan 和 Quanhua Xu，《Bounds on the distance between a unital quantum channel and the convex hull of unitary channels, with applications to the asymptotic quantum Birkhoff conjecture》，arXiv:1201.1172v1（2012）。第五节第八页定理三的式八，以及第九页紧接其证明、以 “It seems quite likely” 开头的段落。原提问是右侧不等式能否取等。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
