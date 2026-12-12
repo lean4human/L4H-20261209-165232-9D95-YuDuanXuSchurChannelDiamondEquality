@@ -30,11 +30,11 @@
           "Runyao Duan",
           "Quanhua Xu"
         ],
-        "locator": "§V, p. 8, Theorem 3 and Eq. (8), and p. 9, the paragraph immediately after its proof beginning “It seems quite likely”. The question concerns the second inequality.",
+        "locator": "Section Five, page eight, Equation Eight of Theorem Three, and page nine, the paragraph immediately after the proof beginning “It seems quite likely”. The question asks whether the second inequality is an equality.",
         "path": "README.md",
-        "prior_credit": "Yu, Duan and Xu proved the two bounds of Eq. (8) and left the equality in the second inequality open in arXiv:1201.1172v1. TrureTuring proved that equality for every Schur channel in the cited fixed Lean declaration.",
-        "revision": "80e434932cf3862d11624229c36e91cf34804670",
-        "sha256": "4a98ee121aa6a1683daf2c6a6cfef8e024b831b389036a6989c194616a50f935"
+        "prior_credit": "In the first arXiv version, Yu, Duan and Xu proved the two bounds in Equation Eight and asked whether the second inequality is an equality. Trureturing proved this equality for every finite-dimensional Schur channel in the cited Lean theorem.",
+        "revision": "40ccc434726e1e044a95903a4af26f84060bb57e",
+        "sha256": "5b2d048be7def5c265cf6c54f796b8af07c8915793edbf6b137e35246ad5fc1e"
       },
       "state": "preparing",
       "target_digest": "e4e0738f38df96634bf23806587d78efc3489e46c1fec376cf192e047a3f0b22"
