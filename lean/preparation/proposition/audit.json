@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The finite matrix representation extends to the empty basis. Its identity map is completely positive and trace preserving on the zero algebra.",
+      "clause": "channel-domain",
+      "conclusion": "The model represents the source space of channels on one fixed finite system, so the target and each competitor have matching input and output algebras.",
+      "definitions": "The channel subtype bundles the completely positive complex-linear map with equality of the matrix trace on every input.",
+      "dependencies": "Section Two supplies the channel definition. Mathlib provides the bundled completely positive complex-linear maps and matrix trace.",
+      "hypotheses": "The source requires complete positivity and trace preservation. Lean carries them as the admissibility conditions of Channel before the Schur hypothesis is imposed.",
+      "nonvacuity": "The identity channel gives an explicit admissible element of the channel type in every natural dimension.",
+      "quantifiers": "Every natural dimension and every completely positive trace-preserving endomorphism on its complex square matrix algebra are in the quantified domain.",
+      "scope_and_credit": "Yu, Duan and Xu use this carrier in Theorem Three. Trureturing uses the same two properties in its corresponding upstream channel structure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty matrix algebra the entrywise action and diagonal condition are vacuous, while the channel type and distance convention still have a defined meaning.",
+      "clause": "schur-action",
+      "conclusion": "The Schur hypothesis picks out exactly the Schur channels specified in the paper, with preservation of the identity following from the diagonal condition.",
+      "definitions": "The act definition exposes the ordinary matrix entries. The Hadamard multiplication in IsSchur is the source entrywise product in the fixed basis.",
+      "dependencies": "Section Two, page four defines Schur multiplication. Proposition Two and the ensuing paragraph identify positivity and trace preservation of the multiplier.",
+      "hypotheses": "A channel already has complete positivity and trace preservation. For the stated entrywise action these conditions give a positive semidefinite coefficient matrix with diagonal entries one.",
+      "nonvacuity": "The matrix with every entry one induces the identity channel and satisfies the positive semidefinite and unit diagonal criterion in positive dimensions.",
+      "quantifiers": "For the chosen channel there exists one complex coefficient matrix whose action has the stated form for every input matrix.",
+      "scope_and_credit": "The source Schur hypothesis is preserved in the frozen target and in the full fixed upstream claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family cannot have total weight one. In dimension zero the single identity unitary still gives a valid one-term family.",
+      "clause": "mixed-unitary",
+      "conclusion": "This membership predicate represents exactly the convex hull of all unitary channels used as the middle competitor set in Equation Eight.",
+      "definitions": "MixedUnitary is defined by the sum of the actions of all unitary conjugations in that family. The star on the right of each matrix action is its adjoint.",
+      "dependencies": "Section One describes finite convex combinations and Section Two gives the unitary channel action. The target uses Mathlib matrix unitary groups and finite sums.",
+      "hypotheses": "Each weight is nonnegative and the finite sum of the weights is one. The family can use arbitrary unitaries of the system.",
+      "nonvacuity": "One identity unitary of weight one supplies a mixture for every dimension and therefore makes the full competitor set nonempty.",
+      "quantifiers": "For any competitor in the hull there is a finite index family, with one real weight and one unitary per index, whose induced action agrees on every input.",
+      "scope_and_credit": "The paper defines the convex hull. The fixed upstream declaration uses the same finite-family definition of MixedUnitary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In every dimension including the empty one, the identity conjugation is Schur and belongs to the full hull, hence also belongs to their intersection.",
+      "clause": "schur-intersection",
+      "conclusion": "The restricted competitor set is the set Lambda in Section Five, and inclusion into the full hull gives the paper’s second inequality.",
+      "definitions": "SchurMixedUnitary is the literal intersection of the Schur property and membership in the full hull of unitary channels.",
+      "dependencies": "Section Five, page eight defines the intersection. The frozen code combines IsSchur with MixedUnitary, using the same channel carrier.",
+      "hypotheses": "The tested channel must act entrywise in the same fixed basis and admit a finite representation as a mixture of unitary channels.",
+      "nonvacuity": "Identity conjugation makes the intersection nonempty without assuming the target equality or requiring that every Schur channel lies in the hull.",
+      "quantifiers": "Every channel in the fixed dimension belongs to the restricted class exactly when it satisfies both source predicates.",
+      "scope_and_credit": "This is the set introduced by Yu, Duan and Xu. The upstream claim preserves the intersection as its restricted competitor set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty system has no joint trace-one matrix. The explicit zero term then determines the supremum. In positive dimensions the zero term is redundant because all test errors are nonnegative.",
+      "clause": "diamond-distance",
+      "conclusion": "The supremum of the resulting output trace norm differences is the diamond norm of the channel difference, using the paper’s unhalved convention.",
+      "definitions": "The frozen linear action applies the channel to each block and leaves the reference factor unchanged. TraceNorm takes the real trace of the square root of the adjoint product.",
+      "dependencies": "Section Two defines the diamond norm and its scaling. Section Three, page five identifies it for channel differences with the supremum over joint density inputs.",
+      "hypotheses": "The two maps are completely positive and trace preserving. Each joint test matrix is positive and has trace one, as in the channel distance expression on page five.",
+      "nonvacuity": "A rank-one basis projector yields a joint density state for a nonempty system with a one-dimensional reference. Output distances are bounded between zero and two.",
+      "quantifiers": "For each pair of channels on the same system the definition ranges over every finite reference dimension and every joint density state for that dimension.",
+      "scope_and_credit": "The source normalization is retained. The frozen implementation follows the fixed FiniteDiamondDistance and FiniteTraceDistance definitions which the solution imports.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The infima for the two relevant sets remain defined at dimension zero because each set contains identity conjugation and all channel distances there are zero.",
+      "clause": "set-distance",
+      "conclusion": "The expression is the best achievable approximation distance as an infimum, as defined on page one and used in Equation Eight.",
+      "definitions": "distToSet takes the real infimum of the image of the competitor set under the frozen diamondDistance function.",
+      "dependencies": "Section One gives set distance as an infimum and notes compactness of the full hull. The target uses the infimum directly in both instances.",
+      "hypotheses": "The sets used by the target contain identity conjugation. The norm values in each image are bounded from below by zero.",
+      "nonvacuity": "The identity competitor yields an actual value in each image. Nonnegativity of the diamond distance supplies the lower bound for the real infimum.",
+      "quantifiers": "For each fixed channel and given competitor set the infimum ranges over the distances to all of its members.",
+      "scope_and_credit": "The frozen definition preserves the distance convention of the original authors. The solution transfers the two infima using equality of the distance images.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive dimensions give the paper’s operational model. The additional empty dimension has both distances zero and contributes a trivial equality.",
+      "clause": "universal-equality",
+      "conclusion": "The equality compares the middle expression with the rightmost one in Equation Eight. The source’s second, weak inequality is the one proposed to be an equality.",
+      "definitions": "The two arguments of distToSet are the full mixed unitary set and its Schur intersection. The same diamondDistance definition is used on both sides.",
+      "dependencies": "Theorem Three supplies Equation Eight and the next paragraph proposes the equality. The fixed upstream claim has the same quantifiers, sets and conclusion.",
+      "hypotheses": "The implication assumes precisely the Schur property of the input channel. Complete positivity and trace preservation are already bundled in its type.",
+      "nonvacuity": "The Schur class contains identity conjugation and both comparison sets have actual members. The equality compares infima of genuine norm values.",
+      "quantifiers": "For every finite dimension and every channel on that system, the conclusion holds under the Schur condition. Each side quantifies over its entire competitor set.",
+      "scope_and_credit": "Yu, Duan and Xu pose the right-side question on page nine, independently of strictness on the left. Trureturing’s cited result proves this full equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3e9e8fa7ef56bee88dbada56c3ab1b4a4f0999485cae52a3c767e5aa85269f08",
+  "repository": "lean4human/L4H-20261209-165232-9D95-YuDuanXuSchurChannelDiamondEquality",
+  "reviewer_operation": "site-review-wvYza8diTGlK4kKpow7IzAWSGLSzCYt4iSO8Ox8UNU8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Theorem Three on page eight of the first arXiv version supplies both bounds in Equation Eight. The following paragraph on page nine independently proposes that the right-hand inequality be an equality. The frozen manuscript and target preserve the universal Schur-channel domain, the full hull and its Schur intersection, the unhalved diamond norm and both infima. The empty-dimensional extension is explicit in Lean. The left-hand strictness question has separate source and catalog evidence. The positive proof direction is credited to the fixed Trureturing theorem.",
+  "source_digest": "5b2d048be7def5c265cf6c54f796b8af07c8915793edbf6b137e35246ad5fc1e",
+  "target_id": "proposition"
+}
