@@ -24,6 +24,30 @@
           "value": "该等式判定将混合酉逼近限制为 Schur 信道后，能否保持同一钻石距离下确界。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper treats quantum systems with density states. At dimension zero Lean uses empty matrices and the zero term in the stabilized supremum. Both competitor classes still contain identity conjugation and both infima are zero. At positive dimensions the zero term leaves the nonnegative supremum unchanged.",
+        "correspondence": {
+          "conclusion": "The infimum of the unhalved diamond distance over the full convex hull equals the infimum over its intersection with Schur channels, in the order of the middle and right expressions in Equation Eight.",
+          "correspondence": "The domain and sets are explicit in the frozen Lean definitions. The paper identifies the channel difference norm with the supremum of trace norm errors on joint density states in Section Three. The target uses that description for the metric and the real infimum for set distance.",
+          "definitions": "The carrier is the completely positive trace-preserving endomorphism type on finite complex matrices. The chosen basis fixes the Schur action. The comparison sets implement the full finite unitary convex hull and its intersection with the Schur channels.",
+          "hypotheses": "The quantified endomorphism is a channel and must act entrywise by one coefficient matrix on every input. Complete positivity and trace preservation imply the positive semidefinite and unit diagonal condition of Proposition Two.",
+          "reviewer": "site-review-wvYza8diTGlK4kKpow7IzAWSGLSzCYt4iSO8Ox8UNU8",
+          "scope": "The original authors voiced separate expectations about the two signs in Equation Eight. This target records the independently answerable right equality. The original preprint proves the bounds and Trureturing supplies the later universal equality.",
+          "source_statement": "The first arXiv version, Section Five, states Equation Eight in Theorem Three on page eight. The paragraph immediately following the proof on page nine explicitly proposes equality in the second inequality."
+        },
+        "dependencies": "The source correspondence uses the definitions in Sections One and Two, the joint-state norm formula in Section Three, and Equation Eight with its following paragraph in Section Five. The frozen target imports Mathlib. The proposed solution calls the fixed Trureturing result through a channel and distance adapter.",
+        "domains": "The system is the complex square matrix algebra on a finite basis. All finite reference dimensions are represented by natural numbers, and each reference input is a positive matrix of trace one on the product basis.",
+        "evidence": {
+          "audit_sha256": "9201507756d9c1113674a7c2a86c3543e035ab216268d753f718aad26d9d39e1",
+          "owner_pull_request": 2,
+          "proposal_sha256": "3e9e8fa7ef56bee88dbada56c3ab1b4a4f0999485cae52a3c767e5aa85269f08"
+        },
+        "nonvacuity": "Identity conjugation is a Schur channel and is represented by a single unitary with unit weight. It provides an element of both competitor sets in each dimension. Norm values are nonnegative and the errors on density states are bounded by two.",
+        "preparer": "site-publication-40ccc434726e1e044a95903a4af26f84060bb57e",
+        "reviewer": "site-review-wvYza8diTGlK4kKpow7IzAWSGLSzCYt4iSO8Ox8UNU8",
+        "source_sha256": "5b2d048be7def5c265cf6c54f796b8af07c8915793edbf6b137e35246ad5fc1e",
+        "target_digest": "e4e0738f38df96634bf23806587d78efc3489e46c1fec376cf192e047a3f0b22"
+      },
       "source": {
         "authors": [
           "Nengkun Yu",
@@ -36,7 +60,7 @@
         "revision": "40ccc434726e1e044a95903a4af26f84060bb57e",
         "sha256": "5b2d048be7def5c265cf6c54f796b8af07c8915793edbf6b137e35246ad5fc1e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e4e0738f38df96634bf23806587d78efc3489e46c1fec376cf192e047a3f0b22"
     }
   }

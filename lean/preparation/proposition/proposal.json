@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A quantum channel is a complex-linear, completely positive, trace-preserving map.",
+      "id": "channel-domain",
+      "lean_fragment": "def YuDuanXuSchur.Channel (d : ℕ) :=\n  {F : CompletelyPositiveMap (CStarMatrix (Fin d) (Fin d) ℂ)\n      (CStarMatrix (Fin d) (Fin d) ℂ) //\n    ∀ X, Matrix.trace (F X) = Matrix.trace X}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a fixed orthonormal basis, a channel $\\Phi$ is Schur if some matrix $C$ satisfies $\\Phi(X)=C\\circ X$ for all $X$, where $\\circ$ is entrywise multiplication. Equivalently, $C$ is positive semidefinite and $C_{ii}=1$.",
+      "id": "schur-action",
+      "lean_fragment": "def YuDuanXuSchur.IsSchur {d : ℕ} (Φ : YuDuanXuSchur.Channel d) : Prop :=\n  ∃ C : Matrix (Fin d) (Fin d) ℂ, ∀ X, YuDuanXuSchur.act Φ X = C ⊙ X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The convex hull consists of finite mixtures with nonnegative real weights summing to one.",
+      "id": "mixed-unitary",
+      "lean_fragment": "def YuDuanXuSchur.MixedUnitary (d : ℕ) : Set (YuDuanXuSchur.Channel d) :=\n  {Ψ | ∃ (n : ℕ) (p : Fin n → ℝ) (U : Fin n → Matrix.unitaryGroup (Fin d) ℂ),\n    (∀ k, 0 ≤ p k) ∧ ∑ k, p k = 1 ∧\n    ∀ X, YuDuanXuSchur.act Ψ X = ∑ k, (p k : ℂ) •\n      ((U k : Matrix _ _ ℂ) * X * star (U k : Matrix _ _ ℂ))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $\\Lambda_d=S_d\\cap\\operatorname{Conv}(U_d)$.",
+      "id": "schur-intersection",
+      "lean_fragment": "def YuDuanXuSchur.SchurMixedUnitary (d : ℕ) : Set (YuDuanXuSchur.Channel d) :=\n  {Ψ | YuDuanXuSchur.IsSchur Ψ ∧ Ψ ∈ YuDuanXuSchur.MixedUnitary d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The diamond norm has the normalization in §II, so the distance between two channels is $\\|\\Phi-\\Psi\\|_\\diamond$.",
+      "id": "diamond-distance",
+      "lean_fragment": "noncomputable def YuDuanXuSchur.diamondDistance {d : ℕ}\n    (Φ Ψ : YuDuanXuSchur.Channel d) : ℝ :=\n  sSup ({0} ∪ {x : ℝ | ∃ n : ℕ, ∃ ρ : YuDuanXuSchur.DensityState (Fin n × Fin d),\n    x = YuDuanXuSchur.traceNorm\n      (CStarMatrix.ofMatrix.symm (YuDuanXuSchur.amplify Φ ρ.1) -\n        CStarMatrix.ofMatrix.symm (YuDuanXuSchur.amplify Ψ ρ.1))})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a set $\\mathcal A$ of channels, write\n$$D(\\Phi,\\mathcal A)=\\inf_{\\Psi\\in\\mathcal A}\\|\\Phi-\\Psi\\|_\\diamond.$$",
+      "id": "set-distance",
+      "lean_fragment": "noncomputable def YuDuanXuSchur.distToSet {d : ℕ} (Φ : YuDuanXuSchur.Channel d)\n    (S : Set (YuDuanXuSchur.Channel d)) : ℝ :=\n  sInf ((fun Ψ => YuDuanXuSchur.diamondDistance Φ Ψ) '' S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does\n$$D(\\Phi,\\operatorname{Conv}(U_d))=D(\\Phi,\\Lambda_d)$$\nhold for every finite dimension $d$ and every $\\Phi\\in S_d$?",
+      "id": "universal-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (Φ : YuDuanXuSchur.Channel d), YuDuanXuSchur.IsSchur Φ →\n    YuDuanXuSchur.distToSet Φ (YuDuanXuSchur.MixedUnitary d) =\n      YuDuanXuSchur.distToSet Φ (YuDuanXuSchur.SchurMixedUnitary d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-40ccc434726e1e044a95903a4af26f84060bb57e",
+  "reading": {
+    "en": {
+      "contribution": "The registration fixes the equality of the two diamond distance infima for every finite dimensional Schur channel. Both competitor classes use finite convex mixtures of unitary conjugations.",
+      "credit": "Nengkun Yu, Runyao Duan and Quanhua Xu proved the bounds and asked about equality in the second bound in their first preprint. Trureturing subsequently proved the full equality in the fixed Lean declaration cited with the source.",
+      "motivation": "The question asks whether restricting mixed unitary approximants to Schur channels preserves the infimum of the diamond distance.",
+      "statement": "Let $S_d$ be the set of Schur quantum channels on $M_d(\\mathbb{C})$ and let $U_d$ be the set of unitary conjugation channels $X\\mapsto UXU^\\dagger$. Set $\\Lambda_d=S_d\\cap\\operatorname{Conv}(U_d)$. For a set $\\mathcal A$ of channels, write\n$$D(\\Phi,\\mathcal A)=\\inf_{\\Psi\\in\\mathcal A}\\|\\Phi-\\Psi\\|_\\diamond.$$\n\nDoes\n$$D(\\Phi,\\operatorname{Conv}(U_d))=D(\\Phi,\\Lambda_d)$$\nhold for every finite dimension $d$ and every $\\Phi\\in S_d$?",
+      "title": "Diamond-distance equality for Schur channels (Yu–Duan–Xu, Eq. (8))"
+    },
+    "zh": {
+      "contribution": "本题固定所有有限维 Schur 信道的两个钻石距离下确界相等这一命题。两类逼近都采用酉共轭信道的有限凸组合。",
+      "credit": "Nengkun Yu、Runyao Duan 和 Quanhua Xu 在第一版预印本中证明了两侧距离界，并询问右侧能否取等。Trureturing 后续在题源所引的固定 Lean 声明中证明了全称等式。",
+      "motivation": "这个问题考察 Schur 结构能否在保持同一钻石距离的同时，将混合酉逼近限制在 Schur 信道之内。",
+      "statement": "设 $S_d$ 为 $M_d(\\mathbb{C})$ 上的 Schur 量子信道集合，$U_d$ 为酉共轭信道 $X\\mapsto UXU^\\dagger$ 的集合。令 $\\Lambda_d=S_d\\cap\\operatorname{Conv}(U_d)$。对于信道集合 $\\mathcal A$，记\n$$D(\\Phi,\\mathcal A)=\\inf_{\\Psi\\in\\mathcal A}\\|\\Phi-\\Psi\\|_\\diamond.$$\n\n问题是下列等式是否对每个有限维数 $d$ 和每个 $\\Phi\\in S_d$ 成立。\n$$D(\\Phi,\\operatorname{Conv}(U_d))=D(\\Phi,\\Lambda_d)$$",
+      "title": "Schur 信道的钻石距离等式（Yu–Duan–Xu，式 (8)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165232-9D95-YuDuanXuSchurChannelDiamondEquality",
+  "review_scope": {
+    "boundary_cases": "The paper treats quantum systems with density states. At dimension zero Lean uses empty matrices and the zero term in the stabilized supremum. Both competitor classes still contain identity conjugation and both infima are zero. At positive dimensions the zero term leaves the nonnegative supremum unchanged.",
+    "correspondence": {
+      "conclusion": "The infimum of the unhalved diamond distance over the full convex hull equals the infimum over its intersection with Schur channels, in the order of the middle and right expressions in Equation Eight.",
+      "correspondence": "The domain and sets are explicit in the frozen Lean definitions. The paper identifies the channel difference norm with the supremum of trace norm errors on joint density states in Section Three. The target uses that description for the metric and the real infimum for set distance.",
+      "definitions": "The carrier is the completely positive trace-preserving endomorphism type on finite complex matrices. The chosen basis fixes the Schur action. The comparison sets implement the full finite unitary convex hull and its intersection with the Schur channels.",
+      "hypotheses": "The quantified endomorphism is a channel and must act entrywise by one coefficient matrix on every input. Complete positivity and trace preservation imply the positive semidefinite and unit diagonal condition of Proposition Two.",
+      "reviewer": "site-review-wvYza8diTGlK4kKpow7IzAWSGLSzCYt4iSO8Ox8UNU8",
+      "scope": "The original authors voiced separate expectations about the two signs in Equation Eight. This target records the independently answerable right equality. The original preprint proves the bounds and Trureturing supplies the later universal equality.",
+      "source_statement": "The first arXiv version, Section Five, states Equation Eight in Theorem Three on page eight. The paragraph immediately following the proof on page nine explicitly proposes equality in the second inequality."
+    },
+    "dependencies": "The source correspondence uses the definitions in Sections One and Two, the joint-state norm formula in Section Three, and Equation Eight with its following paragraph in Section Five. The frozen target imports Mathlib. The proposed solution calls the fixed Trureturing result through a channel and distance adapter.",
+    "domains": "The system is the complex square matrix algebra on a finite basis. All finite reference dimensions are represented by natural numbers, and each reference input is a positive matrix of trace one on the product basis.",
+    "nonvacuity": "Identity conjugation is a Schur channel and is represented by a single unitary with unit weight. It provides an element of both competitor sets in each dimension. Norm values are nonnegative and the errors on density states are bounded by two.",
+    "preparer": "site-publication-40ccc434726e1e044a95903a4af26f84060bb57e",
+    "reviewer": "site-review-wvYza8diTGlK4kKpow7IzAWSGLSzCYt4iSO8Ox8UNU8",
+    "source_sha256": "5b2d048be7def5c265cf6c54f796b8af07c8915793edbf6b137e35246ad5fc1e",
+    "target_digest": "e4e0738f38df96634bf23806587d78efc3489e46c1fec376cf192e047a3f0b22"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nengkun Yu",
+      "Runyao Duan",
+      "Quanhua Xu"
+    ],
+    "locator": "Section Five, page eight, Equation Eight of Theorem Three, and page nine, the paragraph immediately after the proof beginning “It seems quite likely”. The question asks whether the second inequality is an equality.",
+    "path": "README.md",
+    "prior_credit": "In the first arXiv version, Yu, Duan and Xu proved the two bounds in Equation Eight and asked whether the second inequality is an equality. Trureturing proved this equality for every finite-dimensional Schur channel in the cited Lean theorem.",
+    "revision": "40ccc434726e1e044a95903a4af26f84060bb57e",
+    "sha256": "5b2d048be7def5c265cf6c54f796b8af07c8915793edbf6b137e35246ad5fc1e"
+  },
+  "source_digest": "5b2d048be7def5c265cf6c54f796b8af07c8915793edbf6b137e35246ad5fc1e",
+  "sources": {
+    "README.md": {
+      "sha256": "5b2d048be7def5c265cf6c54f796b8af07c8915793edbf6b137e35246ad5fc1e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Module\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder Matrix Kronecker\n\n/- The channel, block amplification, and trace-norm definitions follow the\n   TrureTuring FiniteStateChannel, FiniteDiamondDistance, and FiniteTraceDistance\n   modules at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. -/\n\n/-- A finite-dimensional completely positive, trace-preserving endomorphism. -/\ndef YuDuanXuSchur.Channel (d : ℕ) :=\n  {F : CompletelyPositiveMap (CStarMatrix (Fin d) (Fin d) ℂ)\n      (CStarMatrix (Fin d) (Fin d) ℂ) //\n    ∀ X, Matrix.trace (F X) = Matrix.trace X}\n\ndef YuDuanXuSchur.DensityState (n : Type*) [Fintype n] [DecidableEq n] :=\n  {ρ : CStarMatrix n n ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- Identify block matrices with matrices on the product basis. -/\nnoncomputable def YuDuanXuSchur.blockEquiv (r a : Type*) [Fintype r] [DecidableEq r]\n    [Fintype a] [DecidableEq a] :\n    CStarMatrix r r (CStarMatrix a a ℂ) ≃⋆ₐ[ℂ]\n      CStarMatrix (r × a) (r × a) ℂ :=\n  StarAlgEquiv.ofAlgEquiv\n    ((CStarMatrix.ofMatrixStarAlgEquiv (n := r)).symm.toAlgEquiv.trans\n      ((Matrix.compAlgEquiv r a ℂ ℂ).trans\n        (CStarMatrix.ofMatrixStarAlgEquiv (n := r × a)).toAlgEquiv))\n    (by\n      intro X\n      ext ⟨i, u⟩ ⟨j, v⟩\n      change (star X) i j u v = star (X j i v u)\n      rw [CStarMatrix.star_apply, CStarMatrix.star_apply])\n\n/-- Apply the channel to each block, leaving the reference factor unchanged. -/\nnoncomputable def YuDuanXuSchur.amplify {n d : ℕ} (Φ : YuDuanXuSchur.Channel d) :\n    CStarMatrix (Fin n × Fin d) (Fin n × Fin d) ℂ →ₗ[ℂ]\n      CStarMatrix (Fin n × Fin d) (Fin n × Fin d) ℂ :=\n  (YuDuanXuSchur.blockEquiv (Fin n) (Fin d)).toAlgEquiv.toLinearMap.comp\n    ((CStarMatrix.mapₗ Φ.1.toLinearMap).comp\n      (YuDuanXuSchur.blockEquiv (Fin n) (Fin d)).symm.toAlgEquiv.toLinearMap)\n\nnoncomputable def YuDuanXuSchur.traceNorm {m n R : Type*}\n    [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=\n  open Classical MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\n/-- The diamond distance between channels, with no factor of one half.\nThe zero term also covers the degenerate empty input space. -/\nnoncomputable def YuDuanXuSchur.diamondDistance {d : ℕ}\n    (Φ Ψ : YuDuanXuSchur.Channel d) : ℝ :=\n  sSup ({0} ∪ {x : ℝ | ∃ n : ℕ, ∃ ρ : YuDuanXuSchur.DensityState (Fin n × Fin d),\n    x = YuDuanXuSchur.traceNorm\n      (CStarMatrix.ofMatrix.symm (YuDuanXuSchur.amplify Φ ρ.1) -\n        CStarMatrix.ofMatrix.symm (YuDuanXuSchur.amplify Ψ ρ.1))})\n\nnoncomputable def YuDuanXuSchur.act {d : ℕ} (Φ : YuDuanXuSchur.Channel d)\n    (X : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  CStarMatrix.ofMatrix.symm (Φ.1 (CStarMatrix.ofMatrix X))\n\ndef YuDuanXuSchur.IsSchur {d : ℕ} (Φ : YuDuanXuSchur.Channel d) : Prop :=\n  ∃ C : Matrix (Fin d) (Fin d) ℂ, ∀ X, YuDuanXuSchur.act Φ X = C ⊙ X\n\ndef YuDuanXuSchur.MixedUnitary (d : ℕ) : Set (YuDuanXuSchur.Channel d) :=\n  {Ψ | ∃ (n : ℕ) (p : Fin n → ℝ) (U : Fin n → Matrix.unitaryGroup (Fin d) ℂ),\n    (∀ k, 0 ≤ p k) ∧ ∑ k, p k = 1 ∧\n    ∀ X, YuDuanXuSchur.act Ψ X = ∑ k, (p k : ℂ) •\n      ((U k : Matrix _ _ ℂ) * X * star (U k : Matrix _ _ ℂ))}\n\ndef YuDuanXuSchur.SchurMixedUnitary (d : ℕ) : Set (YuDuanXuSchur.Channel d) :=\n  {Ψ | YuDuanXuSchur.IsSchur Ψ ∧ Ψ ∈ YuDuanXuSchur.MixedUnitary d}\n\nnoncomputable def YuDuanXuSchur.distToSet {d : ℕ} (Φ : YuDuanXuSchur.Channel d)\n    (S : Set (YuDuanXuSchur.Channel d)) : ℝ :=\n  sInf ((fun Ψ => YuDuanXuSchur.diamondDistance Φ Ψ) '' S)\n\n/-- Equality in the second inequality of Yu, Duan and Xu, §V, Eq. (8). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (Φ : YuDuanXuSchur.Channel d), YuDuanXuSchur.IsSchur Φ →\n    YuDuanXuSchur.distToSet Φ (YuDuanXuSchur.MixedUnitary d) =\n      YuDuanXuSchur.distToSet Φ (YuDuanXuSchur.SchurMixedUnitary d)\n",
+    "state": "preparing",
+    "target_digest": "e4e0738f38df96634bf23806587d78efc3489e46c1fec376cf192e047a3f0b22"
+  },
+  "target_id": "proposition"
+}
